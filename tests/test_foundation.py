@@ -1,5 +1,4 @@
-import main
-from src import AnalysisCache
+from src import AnalysisCache, shared
 
 
 def test_upload_cleans_data(uploaded_games, test_storage):
@@ -35,10 +34,10 @@ def test_cache_key_ignores_param_order():
 
 
 def test_upload_invalidates_cache(client, uploaded_games, sample_csv_bytes):
-    main.cache.set("trends", {"window": 3}, {"points": []})
-    assert main.cache.get("trends", {"window": 3}) is not None
+    shared.cache.set("trends", {"window": 3}, {"points": []})
+    assert shared.cache.get("trends", {"window": 3}) is not None
     client.post("/upload", files={"file": ("sample_games.csv", sample_csv_bytes, "text/csv")})
-    assert main.cache.get("trends", {"window": 3}) is None
+    assert shared.cache.get("trends", {"window": 3}) is None
 
 
 def test_meta(client, uploaded_games):

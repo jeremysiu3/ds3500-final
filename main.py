@@ -3,7 +3,7 @@ import logging
 from pathlib import Path
 import pandas as pd
 from fastapi import FastAPI, File, HTTPException, UploadFile
-from src import HealthResponse, setup_logging, ProcessConfig, log_requests, GameStorage, UploadInfo, ProcessingReport, AnalysisCache, MetaResponse
+from src import HealthResponse, setup_logging, ProcessConfig, log_requests, UploadInfo, ProcessingReport, MetaResponse, shared
 from data_pipeline import create_cleaning_report, process_data, validate_dataframe
 from src.storage import GAME_COLUMNS
 
@@ -14,8 +14,6 @@ logger = logging.getLogger(__name__)
 
 app = FastAPI(title="Video Game Sales API", version="1.0.0")
 app.middleware("http")(log_requests)
-storage = GameStorage()
-cache = AnalysisCache()
 
 @app.get("/health", response_model=HealthResponse)
 def health_check():
@@ -52,20 +50,20 @@ async def upload_games(file: UploadFile = File(...)):
     df["publisher"] = df["publisher"].fillna("Unknown")
     rows_dropped = rows_before - len(df)
 
-    storage.save(df)
-    cache.invalidate()
+    shared.storage.save(df)
+    shared.cache.invalidate()
     logger.info(f"Uploaded games: filename={file.filename}, rows={len(df)}, rows_dropped={rows_dropped}")
     return {"filename": file.filename, "rows": len(df), "rows_dropped": rows_dropped}
 
 @app.get("/meta", response_model=MetaResponse)
 def get_meta():
     """Return the dropdown options and year range for the UI."""
-    return storage.get_meta()
+    return shared.storage.get_meta()
 
 @app.post("/process", response_model=ProcessingReport)
 def process_games(config: ProcessConfig):
     """Validate and process the stored games using MP1 functions."""
-    df = storage.get()
+    df = shared.storage.get()
     if df.empty:
         logger.warning("No games stored")
         raise HTTPException(status_code=400, detail="No games stored. Upload a CSV first.")
@@ -87,8 +85,8 @@ def process_games(config: ProcessConfig):
         raise HTTPException(status_code=400, detail=str(error))
 
     report = create_cleaning_report(validated, processed)
-    storage.save(processed)
-    cache.invalidate()
+    shared.storage.save(processed)
+    shared.cache.invalidate()
     logger.info(f"Processed games: validation_removed={validation_removed}, " f"rows_before={report['rows_before']}, rows_after={report['rows_after']}")
     return {
         "validation_rows_removed": validation_removed,
