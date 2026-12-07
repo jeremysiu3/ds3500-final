@@ -59,15 +59,3 @@ class MetaResponse(BaseModel):
     publishers: list[str]
     min_year: int | None
     max_year: int | None
-
-
-class TrendPoint(BaseModel):
-    year: int
-    sales: float
-    rolling_avg: float
-
-
-class TrendsResponse(BaseModel):
-    region: str
-    window: int
-    points: list[TrendPoint]
