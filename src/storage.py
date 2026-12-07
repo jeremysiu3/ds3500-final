@@ -67,3 +67,16 @@ class GameStorage:
             return df
         finally:
             connection.close()
+
+    def get_meta(self):
+        """Return the distinct genres, platforms, publishers, and the year range."""
+        connection = get_connection(self.db_path)
+        try:
+            meta = {}
+            for column in ["genre", "platform", "publisher"]:
+                rows = connection.execute(f"SELECT DISTINCT {column} FROM games ORDER BY {column}").fetchall()
+                meta[f"{column}s"] = [row[0] for row in rows]
+            meta["min_year"], meta["max_year"] = connection.execute("SELECT MIN(year), MAX(year) FROM games").fetchone()
+            return meta
+        finally:
+            connection.close()

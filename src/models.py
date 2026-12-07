@@ -51,3 +51,11 @@ class UploadInfo(BaseModel):
     filename: str
     rows: int
     rows_dropped: int
+
+
+class MetaResponse(BaseModel):
+    genres: list[str]
+    platforms: list[str]
+    publishers: list[str]
+    min_year: int | None
+    max_year: int | None

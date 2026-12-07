@@ -39,3 +39,19 @@ def test_upload_invalidates_cache(client, uploaded_games, sample_csv_bytes):
     assert main.cache.get("trends", {"window": 3}) is not None
     client.post("/upload", files={"file": ("sample_games.csv", sample_csv_bytes, "text/csv")})
     assert main.cache.get("trends", {"window": 3}) is None
+
+
+def test_meta(client, uploaded_games):
+    response = client.get("/meta")
+    assert response.status_code == 200
+    assert response.json() == {
+        "genres": ["Action", "Platform", "Role-Playing", "Sports"],
+        "platforms": ["DS", "PS2", "Wii", "X360"],
+        "publishers": ["Activision", "Electronic Arts", "Nintendo", "Sony", "Unknown"],
+        "min_year": 2000,
+        "max_year": 2004,
+    }
+
+
+def test_meta_empty(client):
+    assert client.get("/meta").json()["genres"] == []

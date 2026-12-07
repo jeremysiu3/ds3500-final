@@ -3,7 +3,7 @@ import logging
 from pathlib import Path
 import pandas as pd
 from fastapi import FastAPI, File, HTTPException, UploadFile
-from src import HealthResponse, setup_logging, ProcessConfig, log_requests, GameStorage, UploadInfo, ProcessingReport, AnalysisCache
+from src import HealthResponse, setup_logging, ProcessConfig, log_requests, GameStorage, UploadInfo, ProcessingReport, AnalysisCache, MetaResponse
 from data_pipeline import create_cleaning_report, process_data, validate_dataframe
 from src.storage import GAME_COLUMNS
 
@@ -56,6 +56,11 @@ async def upload_games(file: UploadFile = File(...)):
     cache.invalidate()
     logger.info(f"Uploaded games: filename={file.filename}, rows={len(df)}, rows_dropped={rows_dropped}")
     return {"filename": file.filename, "rows": len(df), "rows_dropped": rows_dropped}
+
+@app.get("/meta", response_model=MetaResponse)
+def get_meta():
+    """Return the dropdown options and year range for the UI."""
+    return storage.get_meta()
 
 @app.post("/process", response_model=ProcessingReport)
 def process_games(config: ProcessConfig):
