@@ -1,0 +1,17 @@
+Rank,Name,Platform,Year,Genre,Publisher,NA_Sales,EU_Sales,JP_Sales,Other_Sales,Global_Sales
+1,Game A,PS2,2000,Action,Activision,4.0,3.0,1.0,1.0,9.0
+2,Game B,PS2,2000,Sports,Electronic Arts,3.0,2.0,0.0,1.0,6.0
+3,Game C,PS2,2001,Action,Activision,2.0,2.0,1.0,0.0,5.0
+4,Game D,PS2,2001,Role-Playing,Sony,1.0,1.0,4.0,0.0,6.0
+5,Game E,PS2,2002,Sports,Electronic Arts,2.0,1.0,0.0,1.0,4.0
+6,Game F,PS2,2004,Action,Activision,1.0,1.0,0.0,0.0,2.0
+7,Game G,Wii,2002,Platform,Nintendo,5.0,3.0,2.0,1.0,11.0
+8,Game H,Wii,2003,Sports,Nintendo,3.0,3.0,1.0,1.0,8.0
+9,Game I,Wii,2004,Platform,Nintendo,2.0,1.0,1.0,0.0,4.0
+10,Game J,DS,2001,Role-Playing,Nintendo,1.0,1.0,5.0,0.0,7.0
+11,Game K,DS,2003,Role-Playing,Sony,0.0,0.0,3.0,0.0,3.0
+12,Game L,DS,2004,Platform,Nintendo,2.0,1.0,2.0,0.0,5.0
+13,Game M,X360,2003,Action,Activision,2.0,1.0,0.0,1.0,4.0
+14,Game N,X360,2004,Sports,,1.0,1.0,0.0,0.0,2.0
+15,Game O,PS2,N/A,Action,Activision,1.0,0.0,0.0,0.0,1.0
+16,Game P,Wii,N/A,Sports,Nintendo,1.0,1.0,0.0,0.0,2.0

@@ -12,17 +12,23 @@ def get_connection(db_path):
 
 
 def initialize_database(db_path):
-    """Create the movie table if it does not exist."""
+    """Create the games table if it does not exist."""
     connection = get_connection(db_path)
     try:
         connection.execute(
             """
-            CREATE TABLE IF NOT EXISTS movies (
-                id INTEGER PRIMARY KEY,
-                title TEXT,
-                release_year INTEGER,
-                rating REAL,
-                genre TEXT
+            CREATE TABLE IF NOT EXISTS games (
+                rank INTEGER,
+                name TEXT,
+                platform TEXT,
+                year INTEGER,
+                genre TEXT,
+                publisher TEXT,
+                na_sales REAL,
+                eu_sales REAL,
+                jp_sales REAL,
+                other_sales REAL,
+                global_sales REAL
             )
             """
         )
