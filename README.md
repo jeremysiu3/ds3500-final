@@ -128,7 +128,7 @@ Each member built one feature beyond MPs 1-3, on its own branch, merged through 
 | Member | Feature | Branch | Endpoint | Test file | PR |
 |---|---|---|---|---|---|
 | Jeremy | Sales Trends (+ foundation) | `feature/sales-trends` | `GET /analysis/trends` | `tests/test_trends.py` (foundation: `tests/test_foundation.py`) | [#1](https://github.com/jeremysiu3/ds3500-final/pull/1) |
-| Kevin | Regional Mix | `feature/regional-mix` | `GET /analysis/regions` | `tests/test_regions.py`, `tests/test_regions_ui.py` | pending |
+| Kevin | Regional Mix | `feature/regional-mix` | `GET /analysis/regions` | `tests/test_regions.py`, `tests/test_regions_ui.py` | [#4](https://github.com/jeremysiu3/ds3500-final/pull/4) |
 | Shan | Publisher Leaderboard | `feature/publishers` | `GET /analysis/publishers` | `tests/test_publishers.py` | [#2](https://github.com/jeremysiu3/ds3500-final/pull/2) |
 | Anirv | Console Lifecycles | `feature/platform-lifecycle` | `GET /analysis/lifecycle` | `tests/test_lifecycle.py` | [#3](https://github.com/jeremysiu3/ds3500-final/pull/3) |
 

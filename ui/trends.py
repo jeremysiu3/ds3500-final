@@ -48,4 +48,5 @@ def render(api_url):
         st.info("No games match these filters.")
         return
     chart = pd.DataFrame(points).set_index("year")[["sales", "rolling_avg"]]
+    chart.index = chart.index.astype(str)
     st.line_chart(chart, x_label="Year", y_label="Sales (millions of units)")
