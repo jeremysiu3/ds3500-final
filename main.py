@@ -6,6 +6,8 @@ from fastapi import FastAPI, File, HTTPException, UploadFile
 from src import HealthResponse, setup_logging, ProcessConfig, log_requests, UploadInfo, ProcessingReport, MetaResponse, shared
 from data_pipeline import create_cleaning_report, process_data, validate_dataframe
 from src.storage import GAME_COLUMNS
+from src.routers import trends
+from src.routers.publishers import router as publishers_router
 from src.routers.lifecycle import router as lifecycle_router
 
 SALES_COLUMNS = ["na_sales", "eu_sales", "jp_sales", "other_sales", "global_sales"]
@@ -15,6 +17,8 @@ logger = logging.getLogger(__name__)
 
 app = FastAPI(title="Video Game Sales API", version="1.0.0")
 app.middleware("http")(log_requests)
+app.include_router(trends.router)
+app.include_router(publishers_router)
 app.include_router(lifecycle_router)
 
 @app.get("/health", response_model=HealthResponse)
